@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ValueX Innovative - Event Management</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">V</span>
+                <span class="logo-text">ValueX Events</span>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#events" class="nav-link">Events</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#login" class="nav-link btn-login">Login</a></li>
+                <li><a href="#register" class="nav-link btn-register">Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Slider -->
+    <section id="home" class="hero">
+        <div class="slider">
+            <div class="slide active"></div>
+            <div class="slide"></div>
+            <div class="slide"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to ValueX Events</h1>
+            <p class="hero-subtitle">Creating Memorable Events & Experiences</p>
+            <button class="btn-primary" onclick="exploreEvents()">Explore Our Events</button>
+        </div>
+        <div class="slider-controls">
+            <button class="slider-btn prev" onclick="changeSlide(-1)">❮</button>
+            <button class="slider-btn next" onclick="changeSlide(1)">❯</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="about-content">
+                <p>ValueX Events is your premier partner in creating extraordinary events. With years of experience in event management, we specialize in bringing your vision to life.</p>
+                <button class="btn-secondary" onclick="showAboutDetails()">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section services-section">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card" onclick="selectService('Corporate Events')">
+                    <div class="service-icon">🏢</div>
+                    <h3>Corporate Events</h3>
+                    <p>Professional corporate gatherings and conferences</p>
+                    <span class="service-status"></span>
+                </div>
+                <div class="service-card" onclick="selectService('Wedding Planning')">
+                    <div class="service-icon">💍</div>
+                    <h3>Wedding Planning</h3>
+                    <p>Make your special day unforgettable</p>
+                    <span class="service-status"></span>
+                </div>
+                <div class="service-card" onclick="selectService('Social Events')">
+                    <div class="service-icon">🎉</div>
+                    <h3>Social Events</h3>
+                    <p>Parties, celebrations, and social gatherings</p>
+                    <span class="service-status"></span>
+                </div>
+                <div class="service-card" onclick="selectService('Virtual Events')">
+                    <div class="service-icon">💻</div>
+                    <h3>Virtual Events</h3>
+                    <p>Seamless online event experiences</p>
+                    <span class="service-status"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="section">
+        <div class="container">
+            <h2 class="section-title">Upcoming Events</h2>
+            <div class="events-grid">
+                <div class="event-card" id="event-1">
+                    <h3>Tech Summit 2025</h3>
+                    <p>Date: January 15, 2025</p>
+                    <p class="event-seats">Available Seats: <span class="seats-count">50</span></p>
+                    <button class="btn-secondary book-btn" onclick="bookEvent('Tech Summit 2025', 1)">Book Now</button>
+                    <button class="btn-cancel cancel-btn" onclick="cancelBooking('Tech Summit 2025', 1)" style="display:none;">Cancel Booking</button>
+                    <span class="booking-status"></span>
+                </div>
+                <div class="event-card" id="event-2">
+                    <h3>Annual Gala Night</h3>
+                    <p>Date: February 20, 2025</p>
+                    <p class="event-seats">Available Seats: <span class="seats-count">75</span></p>
+                    <button class="btn-secondary book-btn" onclick="bookEvent('Annual Gala Night', 2)">Book Now</button>
+                    <button class="btn-cancel cancel-btn" onclick="cancelBooking('Annual Gala Night', 2)" style="display:none;">Cancel Booking</button>
+                    <span class="booking-status"></span>
+                </div>
+                <div class="event-card" id="event-3">
+                    <h3>Spring Festival</h3>
+                    <p>Date: March 10, 2025</p>
+                    <p class="event-seats">Available Seats: <span class="seats-count">100</span></p>
+                    <button class="btn-secondary book-btn" onclick="bookEvent('Spring Festival', 3)">Book Now</button>
+                    <button class="btn-cancel cancel-btn" onclick="cancelBooking('Spring Festival', 3)" style="display:none;">Cancel Booking</button>
+                    <span class="booking-status"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section - Previous Events -->
+    <section id="gallery" class="section gallery-section">
+        <div class="container">
+            <h2 class="section-title">Previous Events Gallery</h2>
+            <p class="gallery-subtitle">Relive the memorable moments from our past events</p>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openGalleryModal(0)">
+                    <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=800" alt="Corporate Conference 2024">
+                    <div class="gallery-overlay">
+                        <h3>Corporate Conference 2024</h3>
+                        <p>500+ Attendees</p>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openGalleryModal(1)">
+                    <img src="images/summer event.jpeg" alt="Music Festival">
+                    <div class="gallery-overlay">
+                        <h3>Summer Music Festival</h3>
+                        <p>2000+ Attendees</p>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openGalleryModal(2)">
+                    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800" alt="Wedding Ceremony">
+                    <div class="gallery-overlay">
+                        <h3>Grand Wedding Ceremony</h3>
+                        <p>300+ Guests</p>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openGalleryModal(3)">
+                    <img src="https://images.unsplash.com/photo-1556125574-d7f27ec36a06?w=800" alt="Product Launch">
+                    <div class="gallery-overlay">
+                        <h3>Tech Product Launch</h3>
+                        <p>400+ Attendees</p>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openGalleryModal(4)">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800" alt="Charity Gala">
+                    <div class="gallery-overlay">
+                        <h3>Charity Gala Night</h3>
+                        <p>250+ Guests</p>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openGalleryModal(5)">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800" alt="Award Ceremony">
+                    <div class="gallery-overlay">
+                        <h3>Annual Award Ceremony</h3>
+                        <p>600+ Attendees</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+                <input type="text" id="contactName" placeholder="Your Name" required>
+                <input type="email" id="contactEmail" placeholder="Your Email" required>
+                <textarea id="contactMessage" placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit" class="btn-primary">Send Message</button>
+            </form>
+            <div class="contact-success" id="contactSuccess">
+                <div class="success-icon">✓</div>
+                <h3>Message Sent Successfully!</h3>
+                <p>We'll get back to you soon.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-icon">V</span>
+                        <span class="logo-text">ValueX Events</span>
+                    </div>
+                    <p>Creating memorable events and experiences since 2015.</p>
+                    <div class="social-links">
+                        <a href="#" onclick="socialClick('Facebook')">📘</a>
+                        <a href="#" onclick="socialClick('Twitter')">🐦</a>
+                        <a href="#" onclick="socialClick('Instagram')">📷</a>
+                        <a href="#" onclick="socialClick('LinkedIn')">💼</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#events">Events</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#services">Corporate Events</a></li>
+                        <li><a href="#services">Wedding Planning</a></li>
+                        <li><a href="#services">Social Events</a></li>
+                        <li><a href="#services">Virtual Events</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li>📞 +91 9346564237</li>
+                        <li>📧 saichandra0998@gmail.com</li>
+                        <li>📍 Bangalore, Karnataka, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ValueX Events. All Rights Reserved.</p>
+                <p>Designed with ❤️ for amazing events</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="login" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('login')">&times;</span>
+            <h2>Login to Your Account</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <div class="login-success" id="loginSuccess">
+                <div class="success-animation">
+                    <div class="checkmark">✓</div>
+                </div>
+                <h3>Login Successful!</h3>
+                <p class="user-greeting"></p>
+            </div>
+            <p class="modal-footer">Don't have an account? <a href="#register" onclick="switchModal('login', 'register')">Register</a></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('register')">&times;</span>
+            <h2>Create New Account</h2>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <input type="text" id="registerName" placeholder="Full Name" required>
+                <input type="email" id="registerEmail" placeholder="Email" required>
+                <input type="password" id="registerPassword" placeholder="Password" required>
+                <input type="password" id="registerConfirm" placeholder="Confirm Password" required>
+                <button type="submit" class="btn-primary">Register</button>
+            </form>
+            <div class="register-success" id="registerSuccess">
+                <div class="success-animation">
+                    <div class="checkmark">✓</div>
+                </div>
+                <h3>Registration Successful!</h3>
+                <p class="welcome-message"></p>
+                <button class="btn-primary" onclick="afterRegister()">Start Exploring</button>
+            </div>
+            <p class="modal-footer">Already have an account? <a href="#login" onclick="switchModal('register', 'login')">Login</a></p>
+        </div>
+    </div>
+
+    <!-- Booking Confirmation Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content booking-confirmation">
+            <span class="close" onclick="closeModal('bookingModal')">&times;</span>
+            <div class="booking-animation">
+                <div class="success-circle">
+                    <div class="checkmark-large">✓</div>
+                </div>
+            </div>
+            <h2>🎉 Booking Confirmed!</h2>
+            <div class="booking-details">
+                <p><strong>Event:</strong> <span id="bookedEvent"></span></p>
+                <p><strong>Booking ID:</strong> <span id="bookingId"></span></p>
+                <p><strong>Status:</strong> <span class="status-confirmed">Confirmed</span></p>
+                <p><strong>Date:</strong> <span id="bookingDate"></span></p>
+            </div>
+            <p class="booking-message">🎫 Your ticket has been sent to your email!</p>
+            <p class="booking-message">📱 You will receive SMS confirmation shortly.</p>
+            <div class="booking-actions">
+                <button class="btn-primary" onclick="closeModal('bookingModal')">Done</button>
+                <button class="btn-cancel" onclick="cancelBookingFromModal()">Cancel This Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancellation Confirmation Modal -->
+    <div id="cancellationModal" class="modal">
+        <div class="modal-content cancellation-confirmation">
+            <span class="close" onclick="closeModal('cancellationModal')">&times;</span>
+            <div class="cancellation-animation">
+                <div class="cancel-circle">
+                    <div class="cross-large">✕</div>
+                </div>
+            </div>
+            <h2>Booking Cancelled</h2>
+            <div class="cancellation-details">
+                <p><strong>Event:</strong> <span id="cancelledEvent"></span></p>
+                <p><strong>Booking ID:</strong> <span id="cancelledBookingId"></span></p>
+                <p><strong>Status:</strong> <span class="status-cancelled">Cancelled</span></p>
+                <p><strong>Refund:</strong> <span class="refund-status">Processing (2-3 business days)</span></p>
+            </div>
+            <p class="cancellation-message">✅ Your booking has been successfully cancelled.</p>
+            <p class="cancellation-message">💰 Refund will be processed to your original payment method.</p>
+            <button class="btn-primary" onclick="closeModal('cancellationModal')">Close</button>
+        </div>
+    </div>
+
+    <!-- Gallery Modal -->
+    <div id="galleryModal" class="modal">
+        <div class="modal-content gallery-modal-content">
+            <span class="close" onclick="closeModal('galleryModal')">&times;</span>
+            <img id="galleryModalImage" src="" alt="Gallery Image">
+            <div class="gallery-modal-info">
+                <h3 id="galleryModalTitle"></h3>
+                <p id="galleryModalDesc"></p>
+            </div>
+            <div class="gallery-modal-nav">
+                <button onclick="navigateGallery(-1)">❮ Previous</button>
+                <button onclick="navigateGallery(1)">Next ❯</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification">
+        <span class="notification-icon"></span>
+        <span class="notification-text"></span>
+    </div>
+
+    <!-- <script src="script.js"></script> -->
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification">
+        <span class="notification-icon"></span> 
+        <span class="notification-text"></span>
+    </div>
+    <script src="js/script.js"></script>
+
+</body> 
+</html>
